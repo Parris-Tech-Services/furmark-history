@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 target = ROOT / 'site/data/batch.json'
 old = json.loads(target.read_text())
 audit = list(csv.DictReader(line for line in sorted((ROOT / 'data').glob('benchmark_snapshot_*.csv'))[-1].read_text().splitlines() if not line.startswith('#')))
-url = 'https://docs.google.com/spreadsheets/d/1yCaJ1PXI7R5sCuZopxetPMwNWyK142i7SJOmZRwTj44/gviz/tq?tqx=out:csv&gid=0'
+url = 'https://docs.google.com/spreadsheets/d/1yCaJ1PXI7R5sCuZopxetPMwNWyK142i7SJOmZRwTj44/export?format=csv&gid=0'
 raw = Path(sys.argv[1]).read_text() if len(sys.argv) > 1 else urlopen(url, timeout=30).read().decode('utf-8-sig')
 reader = csv.DictReader(StringIO(raw))
 fields = [' ', 'GPU Z Recognises', 'Test 2 – FurMark', 'Test 3 – Unique Superposition', 'Test 4 – 3D Mark (Steel Nomad Score)', 'Notes', 'Which PC?']
